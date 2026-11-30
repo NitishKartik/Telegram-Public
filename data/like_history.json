@@ -1632,20 +1632,30 @@
           "added_since_previous_observation": 0,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 90
+        },
+        "2026-12-01": {
+          "likes": 25916,
+          "observed_at": "2026-12-01T05:02:48+05:30",
+          "player_name": "MissCrime271",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 81,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 81
         }
       },
       "latest": {
-        "likes": 25835,
-        "observed_at": "2026-12-01T03:15:59+05:30",
+        "likes": 25916,
+        "observed_at": "2026-12-01T05:02:48+05:30",
         "player_name": "MissCrime271"
       },
-      "change_from_previous_observation": 0,
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 90,
+      "change_from_previous_observation": 81,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 81,
       "player_name": "MissCrime271",
       "previous_likes": 25835,
-      "telegram_username": "@garena_ka_tau",
-      "telegram_name": "Pankaj Kumar"
+      "telegram_username": "@yogeshKeypad",
+      "telegram_name": "Yogesh Singh"
     },
     "9692973675": {
       "daily": {
@@ -2082,20 +2092,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3883,
+          "observed_at": "2026-12-01T05:00:43+05:30",
+          "player_name": "NPˣXˣPN²",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 39,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 39
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 39,
       "latest": {
-        "likes": 3844,
-        "observed_at": "2026-11-30T05:00:42+05:30",
+        "likes": 3883,
+        "observed_at": "2026-12-01T05:00:43+05:30",
         "player_name": "NPˣXˣPN²"
       },
       "player_name": "NPˣXˣPN²",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 39,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3824
+      "previous_likes": 3844
     },
     "14188429051": {
       "daily": {
@@ -2297,20 +2317,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3336,
+          "observed_at": "2026-12-01T05:00:59+05:30",
+          "player_name": "NPˣXˣPN™001",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 39,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 39
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 39,
       "latest": {
-        "likes": 3297,
-        "observed_at": "2026-11-30T05:01:03+05:30",
+        "likes": 3336,
+        "observed_at": "2026-12-01T05:00:59+05:30",
         "player_name": "NPˣXˣPN™001"
       },
       "player_name": "NPˣXˣPN™001",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 39,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3277
+      "previous_likes": 3297
     },
     "14188192422": {
       "daily": {
@@ -2512,20 +2542,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 2669,
+          "observed_at": "2026-12-01T05:01:12+05:30",
+          "player_name": "NPˣXˣPN™000",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 36,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 36
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 36,
       "latest": {
-        "likes": 2633,
-        "observed_at": "2026-11-30T05:01:16+05:30",
+        "likes": 2669,
+        "observed_at": "2026-12-01T05:01:12+05:30",
         "player_name": "NPˣXˣPN™000"
       },
       "player_name": "NPˣXˣPN™000",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 36,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2613
+      "previous_likes": 2633
     },
     "13092887388": {
       "daily": {
@@ -2727,20 +2767,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3128,
+          "observed_at": "2026-12-01T05:01:26+05:30",
+          "player_name": "NPˣXˣPN¹",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 34,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 34
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 34,
       "latest": {
-        "likes": 3094,
-        "observed_at": "2026-11-30T05:01:32+05:30",
+        "likes": 3128,
+        "observed_at": "2026-12-01T05:01:26+05:30",
         "player_name": "NPˣXˣPN¹"
       },
       "player_name": "NPˣXˣPN¹",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 34,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3074
+      "previous_likes": 3094
     },
     "13085801074": {
       "daily": {
@@ -2942,20 +2992,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3041,
+          "observed_at": "2026-12-01T05:01:40+05:30",
+          "player_name": "NPˣXˣPN",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 34,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 34
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 34,
       "latest": {
-        "likes": 3007,
-        "observed_at": "2026-11-30T05:01:44+05:30",
+        "likes": 3041,
+        "observed_at": "2026-12-01T05:01:40+05:30",
         "player_name": "NPˣXˣPN"
       },
       "player_name": "NPˣXˣPN",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 34,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2987
+      "previous_likes": 3007
     },
     "13100000895": {
       "daily": {
@@ -3157,20 +3217,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3179,
+          "observed_at": "2026-12-01T05:01:54+05:30",
+          "player_name": "NPˣXˣPN³",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 26,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 26
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 26,
       "latest": {
-        "likes": 3153,
-        "observed_at": "2026-11-30T05:01:57+05:30",
+        "likes": 3179,
+        "observed_at": "2026-12-01T05:01:54+05:30",
         "player_name": "NPˣXˣPN³"
       },
       "player_name": "NPˣXˣPN³",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 26,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3133
+      "previous_likes": 3153
     },
     "13101570833": {
       "daily": {
@@ -3372,20 +3442,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 2922,
+          "observed_at": "2026-12-01T05:02:05+05:30",
+          "player_name": "NPˣXˣPN⁴",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 23,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 23
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 23,
       "latest": {
-        "likes": 2899,
-        "observed_at": "2026-11-30T05:02:13+05:30",
+        "likes": 2922,
+        "observed_at": "2026-12-01T05:02:05+05:30",
         "player_name": "NPˣXˣPN⁴"
       },
       "player_name": "NPˣXˣPN⁴",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 23,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2879
+      "previous_likes": 2899
     },
     "13105600701": {
       "daily": {
@@ -3587,20 +3667,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3048,
+          "observed_at": "2026-12-01T05:02:18+05:30",
+          "player_name": "NPˣXˣPN⁵",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 14,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 14
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 14,
       "latest": {
-        "likes": 3034,
-        "observed_at": "2026-11-30T05:02:24+05:30",
+        "likes": 3048,
+        "observed_at": "2026-12-01T05:02:18+05:30",
         "player_name": "NPˣXˣPN⁵"
       },
       "player_name": "NPˣXˣPN⁵",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 14,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3014
+      "previous_likes": 3034
     },
     "13124491107": {
       "daily": {
@@ -3802,20 +3892,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3067,
+          "observed_at": "2026-12-01T05:02:33+05:30",
+          "player_name": "NPˣXˣPN⁷",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 21,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 21
         }
       },
-      "change_from_previous_observation": 20,
+      "change_from_previous_observation": 21,
       "latest": {
-        "likes": 3046,
-        "observed_at": "2026-11-30T05:02:39+05:30",
+        "likes": 3067,
+        "observed_at": "2026-12-01T05:02:33+05:30",
         "player_name": "NPˣXˣPN⁷"
       },
       "player_name": "NPˣXˣPN⁷",
-      "previous_recorded_day": "2026-11-29",
-      "change_from_previous_recorded_day": 20,
+      "previous_recorded_day": "2026-11-30",
+      "change_from_previous_recorded_day": 21,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3026
+      "previous_likes": 3046
     },
     "10550747776": {
       "daily": {
@@ -4017,20 +4117,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 2864,
+          "observed_at": "2026-12-01T05:03:01+05:30",
+          "player_name": "MissCrime127",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 2844,
-        "observed_at": "2026-11-30T05:03:03+05:30",
+        "likes": 2864,
+        "observed_at": "2026-12-01T05:03:01+05:30",
         "player_name": "MissCrime127"
       },
       "player_name": "MissCrime127",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2824
+      "previous_likes": 2844
     },
     "10329971058": {
       "daily": {
@@ -4232,20 +4342,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 8293,
+          "observed_at": "2026-12-01T05:03:15+05:30",
+          "player_name": "MissCrime217",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 8273,
-        "observed_at": "2026-11-30T05:03:18+05:30",
+        "likes": 8293,
+        "observed_at": "2026-12-01T05:03:15+05:30",
         "player_name": "MissCrime217"
       },
       "player_name": "MissCrime217",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 8253
+      "previous_likes": 8273
     },
     "9679913084": {
       "daily": {
@@ -4447,20 +4567,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3212,
+          "observed_at": "2026-12-01T05:03:31+05:30",
+          "player_name": "Guy6N8W7N5S",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 3192,
-        "observed_at": "2026-11-30T05:03:31+05:30",
+        "likes": 3212,
+        "observed_at": "2026-12-01T05:03:31+05:30",
         "player_name": "Guy6N8W7N5S"
       },
       "player_name": "Guy6N8W7N5S",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3172
+      "previous_likes": 3192
     },
     "14341562377": {
       "daily": {
@@ -4662,20 +4792,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 2980,
+          "observed_at": "2026-12-01T05:03:44+05:30",
+          "player_name": "DEEPAK²⁰²⁶™",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 2960,
-        "observed_at": "2026-11-30T05:03:47+05:30",
+        "likes": 2980,
+        "observed_at": "2026-12-01T05:03:44+05:30",
         "player_name": "DEEPAK²⁰²⁶™"
       },
       "player_name": "DEEPAK²⁰²⁶™",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2940
+      "previous_likes": 2960
     },
     "14341555696": {
       "daily": {
@@ -4877,20 +5017,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 2710,
+          "observed_at": "2026-12-01T05:03:57+05:30",
+          "player_name": "REAL²⁰²⁶™",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 2690,
-        "observed_at": "2026-11-30T05:04:03+05:30",
+        "likes": 2710,
+        "observed_at": "2026-12-01T05:03:57+05:30",
         "player_name": "REAL²⁰²⁶™"
       },
       "player_name": "REAL²⁰²⁶™",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2670
+      "previous_likes": 2690
     },
     "14195528094": {
       "daily": {
@@ -5092,20 +5242,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 2799,
+          "observed_at": "2026-12-01T05:04:12+05:30",
+          "player_name": "KHUSHI²⁰²⁵™",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 2779,
-        "observed_at": "2026-11-30T05:04:15+05:30",
+        "likes": 2799,
+        "observed_at": "2026-12-01T05:04:12+05:30",
         "player_name": "KHUSHI²⁰²⁵™"
       },
       "player_name": "KHUSHI²⁰²⁵™",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2759
+      "previous_likes": 2779
     },
     "13625805723": {
       "daily": {
@@ -5307,20 +5467,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 3099,
+          "observed_at": "2026-12-01T05:04:26+05:30",
+          "player_name": "™™™™™™™™¹²⁰¹",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 3079,
-        "observed_at": "2026-11-30T05:04:32+05:30",
+        "likes": 3099,
+        "observed_at": "2026-12-01T05:04:26+05:30",
         "player_name": "™™™™™™™™¹²⁰¹"
       },
       "player_name": "™™™™™™™™¹²⁰¹",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 3059
+      "previous_likes": 3079
     },
     "14195516670": {
       "daily": {
@@ -5522,20 +5692,30 @@
           "added_since_previous_observation": 20,
           "previous_recorded_day": "2026-11-29",
           "increase_from_previous_recorded_day": 20
+        },
+        "2026-12-01": {
+          "likes": 2776,
+          "observed_at": "2026-12-01T05:04:42+05:30",
+          "player_name": "NITISH²⁰²⁵™",
+          "telegram_username": "@yogeshKeypad",
+          "telegram_name": "Yogesh Singh",
+          "added_since_previous_observation": 20,
+          "previous_recorded_day": "2026-11-30",
+          "increase_from_previous_recorded_day": 20
         }
       },
       "change_from_previous_observation": 20,
       "latest": {
-        "likes": 2756,
-        "observed_at": "2026-11-30T05:04:47+05:30",
+        "likes": 2776,
+        "observed_at": "2026-12-01T05:04:42+05:30",
         "player_name": "NITISH²⁰²⁵™"
       },
       "player_name": "NITISH²⁰²⁵™",
-      "previous_recorded_day": "2026-11-29",
+      "previous_recorded_day": "2026-11-30",
       "change_from_previous_recorded_day": 20,
       "telegram_username": "@yogeshKeypad",
       "telegram_name": "Yogesh Singh",
-      "previous_likes": 2736
+      "previous_likes": 2756
     },
     "2876365011": {
       "daily": {
