@@ -312,18 +312,28 @@
           "added_since_previous_observation": 3,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 120
+        },
+        "2026-12-10": {
+          "likes": 129411,
+          "observed_at": "2026-12-10T05:16:10+05:30",
+          "player_name": "Ƙᴀɪᴅɪ⁷⁸⁶",
+          "telegram_username": "@nitish1201",
+          "telegram_name": "Nitish Kartik",
+          "added_since_previous_observation": 116,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 116
         }
       },
       "latest": {
-        "likes": 129295,
-        "observed_at": "2026-12-10T03:16:01+05:30",
+        "likes": 129411,
+        "observed_at": "2026-12-10T05:16:10+05:30",
         "player_name": "Ƙᴀɪᴅɪ⁷⁸⁶"
       },
-      "change_from_previous_observation": 3,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 120,
+      "change_from_previous_observation": 116,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 116,
       "player_name": "Ƙᴀɪᴅɪ⁷⁸⁶",
-      "previous_likes": 129292,
+      "previous_likes": 129295,
       "telegram_username": "@nitish1201",
       "telegram_name": "Nitish Kartik"
     },
@@ -637,18 +647,28 @@
           "added_since_previous_observation": 2,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 94
+        },
+        "2026-12-10": {
+          "likes": 37108,
+          "observed_at": "2026-12-10T05:15:47+05:30",
+          "player_name": "ＦＣ✿Sʜᴀᴅoω࿐",
+          "telegram_username": "@amanK1201",
+          "telegram_name": "Tab",
+          "added_since_previous_observation": 80,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 80
         }
       },
       "latest": {
-        "likes": 37028,
-        "observed_at": "2026-12-10T03:15:48+05:30",
+        "likes": 37108,
+        "observed_at": "2026-12-10T05:15:47+05:30",
         "player_name": "ＦＣ✿Sʜᴀᴅoω࿐"
       },
-      "change_from_previous_observation": 2,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 94,
+      "change_from_previous_observation": 80,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 80,
       "player_name": "ＦＣ✿Sʜᴀᴅoω࿐",
-      "previous_likes": 37026,
+      "previous_likes": 37028,
       "telegram_username": "@amanK1201",
       "telegram_name": "Tab"
     },
@@ -962,18 +982,28 @@
           "added_since_previous_observation": 5,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 82
+        },
+        "2026-12-10": {
+          "likes": 16404,
+          "observed_at": "2026-12-10T05:15:51+05:30",
+          "player_name": "MᴏᴍᴏsCʜᴏʀ",
+          "telegram_username": "@eliteShastri",
+          "telegram_name": "Shastri Ayush",
+          "added_since_previous_observation": 121,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 121
         }
       },
       "latest": {
-        "likes": 16283,
-        "observed_at": "2026-12-10T03:15:49+05:30",
+        "likes": 16404,
+        "observed_at": "2026-12-10T05:15:51+05:30",
         "player_name": "MᴏᴍᴏsCʜᴏʀ"
       },
-      "change_from_previous_observation": 5,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 82,
+      "change_from_previous_observation": 121,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 121,
       "player_name": "MᴏᴍᴏsCʜᴏʀ",
-      "previous_likes": 16278,
+      "previous_likes": 16283,
       "telegram_username": "@eliteShastri",
       "telegram_name": "Shastri Ayush"
     },
@@ -1287,16 +1317,26 @@
           "added_since_previous_observation": 0,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 96
+        },
+        "2026-12-10": {
+          "likes": 34627,
+          "observed_at": "2026-12-10T05:15:54+05:30",
+          "player_name": "ALWAYSﾠR6",
+          "telegram_username": "@nitish_kartik_1201",
+          "telegram_name": "N P",
+          "added_since_previous_observation": 75,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 75
         }
       },
       "latest": {
-        "likes": 34552,
-        "observed_at": "2026-12-10T03:15:51+05:30",
+        "likes": 34627,
+        "observed_at": "2026-12-10T05:15:54+05:30",
         "player_name": "ALWAYSﾠR6"
       },
-      "change_from_previous_observation": 0,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 96,
+      "change_from_previous_observation": 75,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 75,
       "player_name": "ALWAYSﾠR6",
       "previous_likes": 34552,
       "telegram_username": "@nitish_kartik_1201",
@@ -1612,18 +1652,28 @@
           "added_since_previous_observation": 9,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 109
+        },
+        "2026-12-10": {
+          "likes": 16518,
+          "observed_at": "2026-12-10T05:15:59+05:30",
+          "player_name": "ꕶꕶ┊Ꮪᴀᴅ-Ᏼᴏʏ™",
+          "telegram_username": "@Musapur990",
+          "telegram_name": "Santosh Musapur",
+          "added_since_previous_observation": 73,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 73
         }
       },
       "latest": {
-        "likes": 16445,
-        "observed_at": "2026-12-10T03:15:52+05:30",
+        "likes": 16518,
+        "observed_at": "2026-12-10T05:15:59+05:30",
         "player_name": "ꕶꕶ┊Ꮪᴀᴅ-Ᏼᴏʏ™"
       },
-      "change_from_previous_observation": 9,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 109,
+      "change_from_previous_observation": 73,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 73,
       "player_name": "ꕶꕶ┊Ꮪᴀᴅ-Ᏼᴏʏ™",
-      "previous_likes": 16436,
+      "previous_likes": 16445,
       "telegram_username": "@Musapur990",
       "telegram_name": "Santosh Musapur"
     },
@@ -1937,18 +1987,28 @@
           "added_since_previous_observation": 1,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 93
+        },
+        "2026-12-10": {
+          "likes": 35536,
+          "observed_at": "2026-12-10T05:16:04+05:30",
+          "player_name": "༱ㅤℓαꪜㅤ",
+          "telegram_username": "@jai84110",
+          "telegram_name": "Jay Kumar",
+          "added_since_previous_observation": 73,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 73
         }
       },
       "latest": {
-        "likes": 35463,
-        "observed_at": "2026-12-10T03:15:54+05:30",
+        "likes": 35536,
+        "observed_at": "2026-12-10T05:16:04+05:30",
         "player_name": "༱ㅤℓαꪜㅤ"
       },
-      "change_from_previous_observation": 1,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 93,
+      "change_from_previous_observation": 73,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 73,
       "player_name": "༱ㅤℓαꪜㅤ",
-      "previous_likes": 35462,
+      "previous_likes": 35463,
       "telegram_username": "@jai84110",
       "telegram_name": "Jay Kumar"
     },
@@ -2265,27 +2325,27 @@
         },
         "2026-12-10": {
           "likes": 26759,
-          "observed_at": "2026-12-10T05:02:49+05:30",
+          "observed_at": "2026-12-10T05:16:08+05:30",
           "player_name": "MissCrime271",
-          "telegram_username": "@yogeshKeypad",
-          "telegram_name": "Yogesh Singh",
-          "added_since_previous_observation": 114,
+          "telegram_username": "@garena_ka_tau",
+          "telegram_name": "Pankaj Kumar",
+          "added_since_previous_observation": 0,
           "previous_recorded_day": "2026-12-09",
           "increase_from_previous_recorded_day": 114
         }
       },
       "latest": {
         "likes": 26759,
-        "observed_at": "2026-12-10T05:02:49+05:30",
+        "observed_at": "2026-12-10T05:16:08+05:30",
         "player_name": "MissCrime271"
       },
-      "change_from_previous_observation": 114,
+      "change_from_previous_observation": 0,
       "previous_recorded_day": "2026-12-09",
       "change_from_previous_recorded_day": 114,
       "player_name": "MissCrime271",
-      "previous_likes": 26645,
-      "telegram_username": "@yogeshKeypad",
-      "telegram_name": "Yogesh Singh"
+      "previous_likes": 26759,
+      "telegram_username": "@garena_ka_tau",
+      "telegram_name": "Pankaj Kumar"
     },
     "9692973675": {
       "daily": {
@@ -2597,18 +2657,28 @@
           "added_since_previous_observation": 1,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 77
+        },
+        "2026-12-10": {
+          "likes": 18073,
+          "observed_at": "2026-12-10T05:16:13+05:30",
+          "player_name": "?★Sᗩᑭᑎᗩ★?",
+          "telegram_username": "@rn1201_843110",
+          "telegram_name": "R N",
+          "added_since_previous_observation": 139,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 139
         }
       },
       "latest": {
-        "likes": 17934,
-        "observed_at": "2026-12-10T03:16:06+05:30",
+        "likes": 18073,
+        "observed_at": "2026-12-10T05:16:13+05:30",
         "player_name": "?★Sᗩᑭᑎᗩ★?"
       },
-      "change_from_previous_observation": 1,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 77,
+      "change_from_previous_observation": 139,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 139,
       "player_name": "?★Sᗩᑭᑎᗩ★?",
-      "previous_likes": 17933,
+      "previous_likes": 17934,
       "telegram_username": "@rn1201_843110",
       "telegram_name": "R N"
     },
@@ -8118,19 +8188,29 @@
           "added_since_previous_observation": 0,
           "previous_recorded_day": "2026-12-08",
           "increase_from_previous_recorded_day": 111
+        },
+        "2026-12-10": {
+          "likes": 11500,
+          "observed_at": "2026-12-10T05:16:16+05:30",
+          "player_name": "Ⅿꫝʏꫝɴᴋㅤ모⠈",
+          "telegram_username": "@mayank12001",
+          "telegram_name": "Mayank Kumar",
+          "added_since_previous_observation": 32,
+          "previous_recorded_day": "2026-12-09",
+          "increase_from_previous_recorded_day": 32
         }
       },
       "player_name": "Ⅿꫝʏꫝɴᴋㅤ모⠈",
       "telegram_username": "@mayank12001",
       "telegram_name": "Mayank Kumar",
       "latest": {
-        "likes": 11468,
-        "observed_at": "2026-12-10T03:16:08+05:30",
+        "likes": 11500,
+        "observed_at": "2026-12-10T05:16:16+05:30",
         "player_name": "Ⅿꫝʏꫝɴᴋㅤ모⠈"
       },
-      "change_from_previous_observation": 0,
-      "previous_recorded_day": "2026-12-08",
-      "change_from_previous_recorded_day": 111,
+      "change_from_previous_observation": 32,
+      "previous_recorded_day": "2026-12-09",
+      "change_from_previous_recorded_day": 32,
       "previous_likes": 11468
     }
   }
