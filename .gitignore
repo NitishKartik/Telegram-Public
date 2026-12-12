@@ -48,6 +48,7 @@ config/sync_targets.json
 backups/
 cron-job/
 scripts/
+tools/
 *.tmp
 *.bak
 *.swp
@@ -83,3 +84,8 @@ desktop.ini
 logs/
 *.log
 data/reports/
+
+# One-off UID audit artifacts (produced by local analysis scripts, not the engine)
+data/uid_player_info.*
+data/unique_uids.*
+data/uid_matrix.md
