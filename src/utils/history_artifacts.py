@@ -79,11 +79,17 @@ def merge_history(restored: dict, seed: dict | None) -> dict:
 def history_from_archive(archive: bytes) -> dict:
     with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
         files = [item for item in bundle.infolist() if not item.is_dir()]
-        if len(files) != 1 or files[0].filename not in ("like_history.json", "data/like_history.json"):
-            raise ValueError("History artifact must contain only like_history.json")
-        if files[0].file_size > MAX_HISTORY_BYTES:
+        # Find the main history file (artifact now includes archive directory too)
+        history_file = None
+        for f in files:
+            if f.filename in ("like_history.json", "data/like_history.json"):
+                history_file = f
+                break
+        if history_file is None:
+            raise ValueError("History artifact must contain like_history.json")
+        if history_file.file_size > MAX_HISTORY_BYTES:
             raise ValueError("History artifact exceeds the maximum history size")
-        return validate_history(json.loads(bundle.read(files[0]).decode("utf-8")))
+        return validate_history(json.loads(bundle.read(history_file).decode("utf-8")))
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
