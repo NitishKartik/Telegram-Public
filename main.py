@@ -71,13 +71,13 @@ async def main():
     if args.report is not None:
         from src.core.like_report import generate_report, send_report_telegram
         selected_day = None if args.report == "today" else args.report
-        report = generate_report({"output_dir": "data/reports"}, day=selected_day)
+        try:
+            cfg = load_json_config(get_config_path(args.config))
+            job_cfg = cfg.get("jobs", {}).get("like_report_info", cfg.get("jobs", {}).get("like_report", {}))
+        except Exception:
+            job_cfg = {}
+        report = generate_report(job_cfg or {"output_dir": "data/reports"}, day=selected_day)
         if getattr(args, "telegram", False):
-            try:
-                cfg = load_json_config(get_config_path(args.config))
-                job_cfg = cfg.get("jobs", {}).get("like_report_info", cfg.get("jobs", {}).get("like_report", {}))
-            except Exception:
-                job_cfg = {}
             try:
                 await send_report_telegram(report, job_cfg, force=args.force)
             except RuntimeError as e:

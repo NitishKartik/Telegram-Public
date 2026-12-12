@@ -4,6 +4,7 @@ import asyncio
 import html
 import json
 import os
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -11,15 +12,37 @@ from src.core import like_history
 
 
 def build_report(history: dict, day: str, target_uids: list[str] | None = None) -> dict:
-    """Compare each UID's observation with its latest earlier recorded date."""
+    """Compare each UID's observation with its latest earlier recorded date.
+
+    When ``target_uids`` is given, rows follow that exact order (so a UID can be
+    placed last for the Telegram layout) and configured UIDs that have no saved
+    history yet are still listed, flagged as ``missing_today``.
+    """
     report_date = date.fromisoformat(day)
     rows = {}
-    uids_to_process = sorted(history.get("uids", {}).items())
+    known = history.get("uids", {})
     if target_uids:
-        target_set = set(target_uids)
-        uids_to_process = [(uid, entry) for uid, entry in uids_to_process if uid in target_set]
+        uids_to_process = [(uid, known.get(uid)) for uid in target_uids]
+    else:
+        uids_to_process = sorted(known.items())
 
     for uid, entry in uids_to_process:
+        if entry is None:
+            rows[uid] = {
+                "player_name": "—",
+                "telegram_username": "—",
+                "telegram_name": None,
+                "likes": None,
+                "observed_at": None,
+                "previous_recorded_day": None,
+                "previous_likes": None,
+                "last_fetched_likes": None,
+                "increase_since_previous_record": None,
+                "comparison_days": None,
+                "daily_increase": None,
+                "status": "missing_today",
+            }
+            continue
         daily = entry.get("daily", {})
         current = daily.get(day)
         prior_dates = [candidate for candidate in daily if candidate < day]
@@ -155,7 +178,7 @@ def render_telegram_card(report: dict, uid: str, row: dict) -> str:
     if delta is not None:
         delta_str = f"+{delta:,}" if delta > 0 else f"{delta:,}"
     else:
-        delta_str = "0"
+        delta_str = "—"
 
     username = (row.get("telegram_username") or "").lstrip("@").strip()
     tg_name = (row.get("telegram_name") or "").strip()
@@ -246,6 +269,17 @@ async def send_report_telegram(report: dict, settings: dict, force: bool = False
                 sent_ids.append(sent.id)
                 if len(messages) > 1:
                     await asyncio.sleep(1.0)
+
+        # Optional: one last /level query AFTER the report cards, so the bot reply
+        # sits directly under the final card and both fit on one screen.
+        final_uid = str(settings.get("final_level_uid") or "").strip()
+        if final_uid:
+            if not re.fullmatch(r"\d+", final_uid):
+                raise ValueError("final_level_uid must contain digits only")
+            target = int(target_group_ids[0])
+            sent = await client.send_message(target, f"/level {final_uid}")
+            print(f"📨 [Like Report] Final /level {final_uid} sent to group {target} (Message ID: {sent.id})")
+            sent_ids.append(sent.id)
 
     return sent_ids
 

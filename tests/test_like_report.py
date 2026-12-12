@@ -201,3 +201,15 @@ class LikeReportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReportOrderingTests(unittest.TestCase):
+    def test_target_order_is_preserved_and_missing_uid_is_listed(self):
+        history = {"uids": {
+            "111": {"daily": {"2026-11-09": sample(10, "2026-11-09")}},
+            "222": {"daily": {"2026-11-09": sample(20, "2026-11-09")}},
+        }}
+        report = like_report.build_report(history, "2026-11-09", target_uids=["222", "333", "111"])
+        self.assertEqual(list(report["uids"]), ["222", "333", "111"])
+        self.assertEqual(report["uids"]["333"]["status"], "missing_today")
+        self.assertIsNone(report["uids"]["333"]["likes"])
