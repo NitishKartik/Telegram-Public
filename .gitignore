@@ -48,7 +48,10 @@ config/sync_targets.json
 backups/
 cron-job/
 scripts/
-tools/
+tools/probe_like.py
+tools/fetch_uid_names.py
+tools/fetch_uid_names_4acc.py
+tools/build_uid_inventory.py
 *.tmp
 *.bak
 *.swp
@@ -86,6 +89,8 @@ logs/
 data/reports/
 
 # One-off UID audit artifacts (produced by local analysis scripts, not the engine)
-data/uid_player_info.*
-data/unique_uids.*
+data/uid_player_info.json
+data/uid_player_info.md
+data/unique_uids.md
+data/unique_uids.txt
 data/uid_matrix.md
