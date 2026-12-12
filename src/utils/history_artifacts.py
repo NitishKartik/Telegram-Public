@@ -13,7 +13,13 @@ import zipfile
 from datetime import date, datetime
 from pathlib import Path
 
-from src.core.like_history import HISTORY_PATH, IST, get_operational_date, rebuild_daily_changes
+from src.core.like_history import (
+    HISTORY_PATH,
+    IST,
+    get_operational_date,
+    rebuild_daily_changes,
+    serialize_history,
+)
 
 
 ARTIFACT_NAME = "like-history"
@@ -175,7 +181,7 @@ def restore_history(client: GitHubHistoryArtifacts, path: Path = HISTORY_PATH) -
     merged = merge_history(restored, seed)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".json.restore.tmp")
-    temporary.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.write_text(serialize_history(merged), encoding="utf-8")
     os.replace(temporary, path)
     print(f"Restored artifact {artifact['id']} and merged seed into {path}")
     return "artifact"

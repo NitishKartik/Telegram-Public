@@ -1,4 +1,5 @@
 import asyncio
+import json
 import sys
 import unittest
 from datetime import datetime
@@ -127,6 +128,52 @@ class LikeHistoryTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(sample_nov10["likes"], 555)
                 self.assertEqual(sample_nov10["previous_recorded_day"], "2026-11-09")
                 self.assertEqual(sample_nov10["increase_from_previous_recorded_day"], 55)
+        finally:
+            history_path.unlink(missing_ok=True)
+
+    def test_saved_history_stays_slim(self):
+        from src.utils.history_artifacts import validate_history
+
+        history_path = Path(__file__).with_name("_like_history_slim_test.json")
+        try:
+            with patch.object(like_history, "HISTORY_PATH", history_path):
+                for likes, date in [
+                    (200, "2026-11-08T10:00:00+05:30"),
+                    (260, "2026-11-09T10:00:00+05:30"),
+                ]:
+                    like_history.record_likes(
+                        "7",
+                        likes,
+                        datetime.fromisoformat(date),
+                        player_name="Slim",
+                        telegram_username="@slim",
+                        telegram_name="Slim Account",
+                    )
+
+                raw = history_path.read_text(encoding="utf-8")
+                self.assertEqual(raw.count("\n"), 1)
+                self.assertTrue(raw.endswith("\n"))
+                self.assertNotIn("previous_recorded_day", raw)
+                self.assertNotIn("increase_from_previous_recorded_day", raw)
+                self.assertNotIn("added_since_previous_observation", raw)
+
+                stored = json.loads(raw)
+                self.assertEqual(
+                    set(stored["uids"]["7"]["daily"]["2026-11-09"]),
+                    {"likes", "observed_at"},
+                )
+                self.assertEqual(stored["uids"]["7"]["player_name"], "Slim")
+                self.assertEqual(stored["uids"]["7"]["telegram_username"], "@slim")
+                self.assertEqual(stored["uids"]["7"]["telegram_name"], "Slim Account")
+                validate_history(stored)
+
+                # Readers still get the derived fields after loading.
+                day = like_history.daily_uid_summary(
+                    like_history.load_history(), "2026-11-09"
+                )
+                self.assertEqual(day["7"]["previous_recorded_day"], "2026-11-08")
+                self.assertEqual(day["7"]["increase_from_previous_recorded_day"], 60)
+                self.assertEqual(day["7"]["player_name"], "Slim")
         finally:
             history_path.unlink(missing_ok=True)
 

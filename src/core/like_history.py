@@ -1,5 +1,6 @@
 """Parse /level bot replies and maintain per-UID daily likes history."""
 
+import copy
 import json
 import os
 import re
@@ -60,7 +61,35 @@ def load_history() -> dict:
     return data
 
 
+SAMPLE_FIELDS = ("likes", "observed_at")
+IDENTITY_FIELDS = ("player_name", "telegram_username", "telegram_name")
+
+
+def normalize_history(data: dict) -> None:
+    """Reduce history to durable facts: identity once per UID, likes + time per day."""
+    data.pop("daily_totals", None)
+    for entry in data.get("uids", {}).values():
+        daily = entry.get("daily", {})
+        for day in sorted(daily):
+            sample = daily[day]
+            for field in IDENTITY_FIELDS:
+                if sample.get(field) and not entry.get(field):
+                    entry[field] = sample[field]
+            daily[day] = {
+                field: sample[field] for field in SAMPLE_FIELDS if field in sample
+            }
+        entry.pop("previous_recorded_day", None)
+        entry.pop("change_from_previous_recorded_day", None)
+        if isinstance(entry.get("latest"), dict):
+            entry["latest"] = {
+                field: entry["latest"][field]
+                for field in SAMPLE_FIELDS
+                if field in entry["latest"]
+            }
+
+
 def rebuild_daily_changes(data: dict) -> None:
+    """Decorate the in-memory history; save_history() strips this before writing."""
     data.pop("daily_totals", None)
     for entry in data.get("uids", {}).values():
         daily = entry.get("daily", {})
@@ -70,11 +99,11 @@ def rebuild_daily_changes(data: dict) -> None:
         telegram_username = entry.get("telegram_username")
         for day in sorted(daily):
             sample = daily[day]
-            if player_name and "player_name" not in sample:
+            if player_name:
                 sample["player_name"] = player_name
-            if telegram_name and "telegram_name" not in sample:
+            if telegram_name:
                 sample["telegram_name"] = telegram_name
-            if telegram_username and "telegram_username" not in sample:
+            if telegram_username:
                 sample["telegram_username"] = telegram_username
             sample["previous_recorded_day"] = previous_day
             sample["increase_from_previous_recorded_day"] = (
@@ -114,11 +143,18 @@ def daily_uid_summary(data: dict, day: str) -> dict:
     return summary
 
 
+def serialize_history(data: dict) -> str:
+    """Serialize the slim on-disk form without touching the in-memory decorations."""
+    disk = copy.deepcopy(data)
+    normalize_history(disk)
+    return json.dumps(disk, separators=(",", ":"), ensure_ascii=False) + "\n"
+
+
 def save_history(data: dict) -> None:
     rebuild_daily_changes(data)
     HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
     temp_path = HISTORY_PATH.with_suffix(".json.tmp")
-    temp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp_path.write_text(serialize_history(data), encoding="utf-8")
     os.replace(temp_path, HISTORY_PATH)
 
 
@@ -139,26 +175,19 @@ def record_likes(
     data = load_history()
     entry = data.setdefault("uids", {}).setdefault(uid, {"daily": {}})
     daily = entry.setdefault("daily", {})
-    if player_name:
-        entry["player_name"] = player_name
-    if telegram_username:
-        entry["telegram_username"] = telegram_username
-    if telegram_name:
-        entry["telegram_name"] = telegram_name
+    identity_changed = False
+    for field, value in (
+        ("player_name", player_name),
+        ("telegram_username", telegram_username),
+        ("telegram_name", telegram_name),
+    ):
+        if value and entry.get(field) != value:
+            entry[field] = value
+            identity_changed = True
 
     existing = daily.get(day)
     if existing and datetime.fromisoformat(existing["observed_at"]) >= now and existing.get("likes") == likes:
-        changed = False
-        if player_name and not existing.get("player_name"):
-            existing["player_name"] = player_name
-            changed = True
-        if telegram_username and not existing.get("telegram_username"):
-            existing["telegram_username"] = telegram_username
-            changed = True
-        if telegram_name and not existing.get("telegram_name"):
-            existing["telegram_name"] = telegram_name
-            changed = True
-        if changed:
+        if identity_changed:
             save_history(data)
         return entry
 
@@ -169,18 +198,12 @@ def record_likes(
         "likes": likes,
         "observed_at": now.isoformat(),
     }
-    if entry.get("player_name"):
-        sample["player_name"] = entry["player_name"]
-    if entry.get("telegram_username"):
-        sample["telegram_username"] = entry["telegram_username"]
-    if entry.get("telegram_name"):
-        sample["telegram_name"] = entry["telegram_name"]
-    if added_since_prev is not None:
-        sample["added_since_previous_observation"] = added_since_prev
-
     daily[day] = sample
     if not prior_observation or datetime.fromisoformat(prior_observation["observed_at"]) <= now:
-        entry["latest"] = sample
+        entry["latest"] = {
+            "likes": likes,
+            "observed_at": now.isoformat(),
+        }
         entry["change_from_previous_observation"] = added_since_prev
         if prior_observation:
             entry["previous_likes"] = prior_observation["likes"]
