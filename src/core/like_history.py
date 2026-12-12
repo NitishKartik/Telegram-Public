@@ -4,7 +4,7 @@ import copy
 import json
 import os
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -63,6 +63,7 @@ def load_history() -> dict:
 
 SAMPLE_FIELDS = ("likes", "observed_at")
 IDENTITY_FIELDS = ("player_name", "telegram_username", "telegram_name")
+HOT_HISTORY_DAYS = 7
 
 
 def normalize_history(data: dict) -> None:
@@ -150,8 +151,65 @@ def serialize_history(data: dict) -> str:
     return json.dumps(disk, separators=(",", ":"), ensure_ascii=False) + "\n"
 
 
+def _archive_path(uid: str) -> Path:
+    return ROOT / "data" / "archive" / "like_history" / f"{uid}.jsonl"
+
+
+def _prune_and_archive(data: dict) -> None:
+    """Move samples older than HOT_HISTORY_DAYS to per-UID archives.
+    Keeps the last HOT_HISTORY_DAYS plus one baseline sample per UID.
+    The window is anchored to the most recent sample in the data, not to today.
+    """
+    # Find the most recent day across all UIDs
+    all_days = []
+    for entry in data.get("uids", {}).values():
+        all_days.extend(entry.get("daily", {}).keys())
+    if not all_days:
+        return
+    latest_day = max(all_days)
+    cutoff = date.fromisoformat(latest_day) - timedelta(days=HOT_HISTORY_DAYS - 1)
+    archive_root = ROOT / "data" / "archive" / "like_history"
+    archive_root.mkdir(parents=True, exist_ok=True)
+
+    for uid, entry in data.get("uids", {}).items():
+        daily = entry.get("daily", {})
+        if not daily:
+            continue
+        days = sorted(daily)
+        # Keep days >= cutoff, plus the last day before cutoff (baseline)
+        keep_days = {d for d in days if d >= cutoff.isoformat()}
+        old_days = [d for d in days if d < cutoff.isoformat()]
+        if old_days:
+            keep_days.add(old_days[-1])
+
+        # Archive old days (skip if already in archive)
+        archive_file = _archive_path(uid)
+        existing_archived_days = set()
+        if archive_file.exists():
+            for line in archive_file.read_text(encoding="utf-8").splitlines():
+                try:
+                    existing_archived_days.add(json.loads(line)["day"])
+                except Exception:
+                    pass
+
+        with archive_file.open("a", encoding="utf-8") as af:
+            for d in old_days:
+                if d in keep_days or d in existing_archived_days:
+                    continue
+                sample = daily[d]
+                af.write(json.dumps({
+                    "day": d,
+                    "likes": sample["likes"],
+                    "observed_at": sample["observed_at"],
+                }, separators=(",", ":"), ensure_ascii=False) + "\n")
+
+        # Remove archived days from hot
+        entry["daily"] = {d: daily[d] for d in days if d in keep_days}
+
+
 def save_history(data: dict) -> None:
     rebuild_daily_changes(data)
+    _prune_and_archive(data)
     HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
     temp_path = HISTORY_PATH.with_suffix(".json.tmp")
     temp_path.write_text(serialize_history(data), encoding="utf-8")
