@@ -349,11 +349,11 @@
         "observed_at": "2026-12-12T15:45:38+05:30",
         "player_name": "Ƙᴀɪᴅɪ⁷⁸⁶"
       },
-      "change_from_previous_observation": 1,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 79,
       "player_name": "Ƙᴀɪᴅɪ⁷⁸⁶",
-      "previous_likes": 129633,
+      "previous_likes": 129620,
       "telegram_username": "@nitish1201",
       "telegram_name": "Nitish Kartik"
     },
@@ -704,11 +704,11 @@
         "observed_at": "2026-12-12T15:45:16+05:30",
         "player_name": "ＦＣ✿Sʜᴀᴅoω࿐"
       },
-      "change_from_previous_observation": 1,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 90,
       "player_name": "ＦＣ✿Sʜᴀᴅoω࿐",
-      "previous_likes": 37312,
+      "previous_likes": 37311,
       "telegram_username": "@amanK1201",
       "telegram_name": "Tab"
     },
@@ -1059,11 +1059,11 @@
         "observed_at": "2026-12-12T15:45:18+05:30",
         "player_name": "MᴏᴍᴏsCʜᴏʀ"
       },
-      "change_from_previous_observation": 1,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 122,
       "player_name": "MᴏᴍᴏsCʜᴏʀ",
-      "previous_likes": 16661,
+      "previous_likes": 16648,
       "telegram_username": "@eliteShastri",
       "telegram_name": "Shastri Ayush"
     },
@@ -1414,7 +1414,7 @@
         "observed_at": "2026-12-12T15:45:23+05:30",
         "player_name": "ALWAYSﾠR6"
       },
-      "change_from_previous_observation": 0,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 39,
       "player_name": "ALWAYSﾠR6",
@@ -1769,7 +1769,7 @@
         "observed_at": "2026-12-12T15:45:26+05:30",
         "player_name": "ꕶꕶ┊Ꮪᴀᴅ-Ᏼᴏʏ™"
       },
-      "change_from_previous_observation": 3,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 98,
       "player_name": "ꕶꕶ┊Ꮪᴀᴅ-Ᏼᴏʏ™",
@@ -2124,7 +2124,7 @@
         "observed_at": "2026-12-12T15:45:28+05:30",
         "player_name": "༱ㅤℓαꪜㅤ"
       },
-      "change_from_previous_observation": 1,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 88,
       "player_name": "༱ㅤℓαꪜㅤ",
@@ -2479,11 +2479,11 @@
         "observed_at": "2026-12-12T15:45:33+05:30",
         "player_name": "MissCrime271"
       },
-      "change_from_previous_observation": 0,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 120,
       "player_name": "MissCrime271",
-      "previous_likes": 27018,
+      "previous_likes": 27005,
       "telegram_username": "@garena_ka_tau",
       "telegram_name": "Pankaj Kumar"
     },
@@ -2834,11 +2834,11 @@
         "observed_at": "2026-12-12T15:45:41+05:30",
         "player_name": "?★Sᗩᑭᑎᗩ★?"
       },
-      "change_from_previous_observation": 4,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 108,
       "player_name": "?★Sᗩᑭᑎᗩ★?",
-      "previous_likes": 18292,
+      "previous_likes": 18279,
       "telegram_username": "@rn1201_843110",
       "telegram_name": "R N"
     },
@@ -8728,10 +8728,10 @@
         "observed_at": "2026-12-12T15:45:44+05:30",
         "player_name": "Ⅿꫝʏꫝɴᴋㅤ모⠈"
       },
-      "change_from_previous_observation": 0,
+      "change_from_previous_observation": null,
       "previous_recorded_day": "2026-12-11",
       "change_from_previous_recorded_day": 101,
-      "previous_likes": 11648
+      "previous_likes": 11635
     },
     "18419127114": {
       "daily": {
@@ -8743,13 +8743,13 @@
           "increase_from_previous_recorded_day": null
         }
       },
-      "player_name": "Iɴᴛᴇʀɴᴀᴛɪᴏɴ1",
+      "change_from_previous_observation": null,
       "latest": {
         "likes": 3459,
         "observed_at": "2026-12-12T15:32:49.248618+05:30",
         "player_name": "Iɴᴛᴇʀɴᴀᴛɪᴏɴ1"
       },
-      "change_from_previous_observation": null,
+      "player_name": "Iɴᴛᴇʀɴᴀᴛɪᴏɴ1",
       "previous_recorded_day": null,
       "change_from_previous_recorded_day": null
     }
