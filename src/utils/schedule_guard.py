@@ -7,7 +7,6 @@ from pathlib import Path
 
 from src.core.like_history import IST
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -23,8 +22,7 @@ def check_cron_window(now: datetime | None = None) -> None:
         jobs = json.load(response)["jobs"]
 
     relevant = [
-        job for job in jobs
-        if job.get("enabled") and "NitishKartik/Telegram" in job.get("url", "")
+        job for job in jobs if job.get("enabled") and "NitishKartik/Telegram" in job.get("url", "")
     ]
     if not relevant:
         raise RuntimeError("Live cron response contained no enabled Telegram jobs")
@@ -43,7 +41,11 @@ def check_cron_window(now: datetime | None = None) -> None:
                 for minute in schedule.get("minutes", []):
                     start = datetime(date.year, date.month, date.day, hour, minute, tzinfo=IST)
                     after_minutes = 5 if "Telegram-Public" in job.get("url", "") else 60
-                    if start - timedelta(minutes=15) <= current <= start + timedelta(minutes=after_minutes):
+                    if (
+                        start - timedelta(minutes=15)
+                        <= current
+                        <= start + timedelta(minutes=after_minutes)
+                    ):
                         conflicts.append(f"{job.get('title')} at {start:%Y-%m-%d %H:%M} IST")
     if conflicts:
         raise RuntimeError("Session window overlaps scheduled jobs: " + "; ".join(conflicts))
@@ -61,6 +63,5 @@ def check_public_workflows() -> None:
     active = [run for run in runs if run.get("status") != "completed"]
     if active:
         raise RuntimeError(
-            "Public fleet workflow still active: "
-            + ", ".join(str(run.get("id")) for run in active)
+            "Public fleet workflow still active: " + ", ".join(str(run.get("id")) for run in active)
         )

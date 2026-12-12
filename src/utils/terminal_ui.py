@@ -10,12 +10,14 @@ if sys.platform == "win32":
     except Exception:
         pass
 
+
 # Enable ANSI colors in classic Windows Command Prompt when possible.
 def _enable_windows_ansi():
     if sys.platform != "win32":
         return True
     try:
         import ctypes
+
         kernel = ctypes.windll.kernel32
         handle = kernel.GetStdHandle(-11)
         mode = ctypes.c_ulong()
@@ -30,6 +32,7 @@ def _enable_windows_ansi():
 def _use_color():
     return hasattr(sys.stdout, "isatty") and sys.stdout.isatty() and _enable_windows_ansi()
 
+
 # ANSI Color Codes
 CYAN = "\033[36m" if _use_color() else ""
 GREEN = "\033[32m" if _use_color() else ""
@@ -39,9 +42,11 @@ BOLD = "\033[1m" if _use_color() else ""
 DIM = "\033[2m" if _use_color() else ""
 RESET = "\033[0m" if _use_color() else ""
 
+
 def display_width(s: str) -> int:
     """Calculates visual monospace column width accounting for full-width Unicode characters."""
     return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in s)
+
 
 def pad_display(s: str, width: int, align="<") -> str:
     """Pads a string according to its visual display width rather than raw character length."""
@@ -51,8 +56,10 @@ def pad_display(s: str, width: int, align="<") -> str:
         return " " * pad + s
     return s + " " * pad
 
+
 def _timestamp() -> str:
     return datetime.now().strftime("%H:%M:%S")
+
 
 def log_header(title: str, subtitle: str = ""):
     """Renders a clean card header that looks great on mobile Termux and desktop terminals."""
@@ -64,6 +71,7 @@ def log_header(title: str, subtitle: str = ""):
         print(f"{DIM}{subtitle.center(width)}{RESET}")
     print(f"{CYAN}{border}{RESET}\n")
 
+
 def log_job_info(job_name: str, accounts_count: int, groups_count: int, repeat: int, delays: str):
     """Outputs compact card of job metadata."""
     print(f"{BOLD}🎯 JOB:{RESET} {GREEN}{job_name}{RESET}")
@@ -72,18 +80,31 @@ def log_job_info(job_name: str, accounts_count: int, groups_count: int, repeat: 
     print(f"   ├─ 🔁 Repeats  : {BOLD}{repeat}{RESET} round(s)")
     print(f"   └─ ⏱️  Pacing   : {DIM}{delays}{RESET}\n")
 
+
 def log_account_connect(account_name: str, phone_or_name: str = ""):
     extra = f" ({phone_or_name})" if phone_or_name else ""
     print(f"{DIM}[{_timestamp()}]{RESET} 🔑 {BOLD}[{account_name}]{RESET}{extra} Connected & Ready")
 
+
 def log_send_success(account_name: str, group_name: str, message: str):
-    print(f"{DIM}[{_timestamp()}]{RESET} ✅ {BOLD}[{account_name}]{RESET} -> {CYAN}{group_name}{RESET} : {GREEN}\"{message}\"{RESET}")
+    print(
+        f"{DIM}[{_timestamp()}]{RESET} ✅ {BOLD}[{account_name}]{RESET} -> "
+        f"{CYAN}{group_name}{RESET} : {GREEN}\"{message}\"{RESET}"
+    )
+
 
 def log_send_error(account_name: str, group_name: str, error_msg: str):
-    print(f"{DIM}[{_timestamp()}]{RESET} ❌ {BOLD}[{account_name}]{RESET} -> {RED}{group_name}{RESET} : {error_msg}")
+    print(
+        f"{DIM}[{_timestamp()}]{RESET} ❌ {BOLD}[{account_name}]{RESET} -> "
+        f"{RED}{group_name}{RESET} : {error_msg}"
+    )
+
 
 def log_captcha_solved(account_name: str, group_name: str, detail: str, source: str = "Instant"):
-    print(f"{DIM}[{_timestamp()}]{RESET} 🧩 {BOLD}[{account_name}]{RESET} -> {YELLOW}{group_name}{RESET} Solved Captcha [{source}]: {BOLD}{detail}{RESET}")
+    print(
+        f"{DIM}[{_timestamp()}]{RESET} 🧩 {BOLD}[{account_name}]{RESET} -> "
+        f"{YELLOW}{group_name}{RESET} Solved Captcha [{source}]: {BOLD}{detail}{RESET}"
+    )
 
 
 def _like_change(delta):
@@ -93,9 +114,15 @@ def _like_change(delta):
     return f"{color}{delta:+,}{RESET}"
 
 
-def log_like_result(account_name: str, uid: str, likes: int, delta, player_name=None, added_since_prev=None):
+def log_like_result(
+    account_name: str, uid: str, likes: int, delta, player_name=None, added_since_prev=None
+):
     name_str = f" ({CYAN}{player_name}{RESET})" if player_name else ""
-    added_str = f" • added {GREEN}{added_since_prev:+,}{RESET}" if added_since_prev is not None and added_since_prev != 0 else ""
+    added_str = (
+        f" • added {GREEN}{added_since_prev:+,}{RESET}"
+        if added_since_prev is not None and added_since_prev != 0
+        else ""
+    )
     print(
         f"{DIM}[{_timestamp()}]{RESET} 📈 {BOLD}[{account_name}]{RESET} "
         f"UID {CYAN}{uid}{RESET}{name_str} • likes {GREEN}{likes:,}{RESET}{added_str} "
@@ -114,7 +141,10 @@ def log_like_daily_summary(day: str, daily: dict, captured=None, expected=None):
     if not daily:
         print(f"  {YELLOW}No likes recorded for this date.{RESET}")
     else:
-        print(f"  {BOLD}{'UID':<10}  {pad_display('Player Name', 14)}  {'Likes':>9}   {'Added':>7}   {'Daily Change'}{RESET}")
+        print(
+            f"  {BOLD}{'UID':<10}  {pad_display('Player Name', 14)}  "
+            f"{'Likes':>9}   {'Added':>7}   {'Daily Change'}{RESET}"
+        )
         print(f"  {'-' * 72}")
         for uid, sample in daily.items():
             name = sample.get("player_name") or "-"
@@ -144,7 +174,10 @@ def log_like_report_table(report: dict, json_path=None, markdown_path=None):
     print(f"\n{CYAN}{border}{RESET}")
     print(f"{BOLD}DAILY LIKES REPORT • {day} (IST){RESET}".center(84))
     print(f"{CYAN}{sep}{RESET}")
-    print(f"  {BOLD}{'UID':<10}  {pad_display('Player Name', 14)}  {'Likes':>9}   {'Prev Day':>10}  {'Change':>8}   {'Status'}{RESET}")
+    print(
+        f"  {BOLD}{'UID':<10}  {pad_display('Player Name', 14)}  "
+        f"{'Likes':>9}   {'Prev Day':>10}  {'Change':>8}   {'Status'}{RESET}"
+    )
     print(f"{CYAN}{sep}{RESET}")
 
     uids = report.get("uids", {})
@@ -194,11 +227,20 @@ def log_like_report_table(report: dict, json_path=None, markdown_path=None):
         print(f"  {DIM}Report files: data/{' & data/'.join(parts)}{RESET}")
     print(f"{CYAN}{border}{RESET}\n")
 
+
 def log_flood_wait(account_name: str, wait_seconds: int):
-    print(f"{DIM}[{_timestamp()}]{RESET} ⏳ {YELLOW}[{account_name}]{RESET} Rate limited (FloodWait): Pausing {wait_seconds}s...")
+    print(
+        f"{DIM}[{_timestamp()}]{RESET} ⏳ {YELLOW}[{account_name}]{RESET} "
+        f"Rate limited (FloodWait): Pausing {wait_seconds}s..."
+    )
+
 
 def log_human_break(account_name: str, break_seconds: int):
-    print(f"{DIM}[{_timestamp()}]{RESET} ☕ {DIM}[{account_name}] Humanization pause for {int(break_seconds)}s...{RESET}")
+    print(
+        f"{DIM}[{_timestamp()}]{RESET} ☕ {DIM}[{account_name}] "
+        f"Humanization pause for {int(break_seconds)}s...{RESET}"
+    )
+
 
 def log_summary_box(elapsed_sec: float, total_sent: int, total_failed: int, account_stats: dict):
     """Prints a beautiful summary card suited for Android, Windows, and CI consoles."""
@@ -219,8 +261,8 @@ def log_summary_box(elapsed_sec: float, total_sent: int, total_failed: int, acco
         print(f"{CYAN}{'-' * width}{RESET}")
         print(f" {DIM}Account Breakdown:{RESET}")
         for acc, s in account_stats.items():
-            tot = s['sent'] + s['failed']
-            acc_rate = (s['sent'] / tot * 100) if tot > 0 else 0.0
+            tot = s["sent"] + s["failed"]
+            acc_rate = (s["sent"] / tot * 100) if tot > 0 else 0.0
             print(f"  • {acc:<12} : ✅ {s['sent']:<3} | ❌ {s['failed']:<2} | {acc_rate:.0f}%")
 
     print(f"{CYAN}{border}{RESET}\n")

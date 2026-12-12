@@ -46,7 +46,10 @@ class LikeHistoryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(client.calls, 2)
 
     def test_extract_player_name(self):
-        sample_reply = "Level Information\n┌ Level Information\n├─ UID: 1852353345\n├─ Username: Ƙᴀɪᴅɪ⁷⁸⁶\n├─ Likes: 126,066"
+        sample_reply = (
+            "Level Information\n┌ Level Information\n├─ UID: 1852353345\n"
+            "├─ Username: Ƙᴀɪᴅɪ⁷⁸⁶\n├─ Likes: 126,066"
+        )
         self.assertEqual(like_history.extract_player_name(sample_reply), "Ƙᴀɪᴅɪ⁷⁸⁶")
         self.assertEqual(like_history.extract_likes(sample_reply), 126066)
         self.assertEqual(like_history.extract_uid(sample_reply), "1852353345")
@@ -62,7 +65,9 @@ class LikeHistoryTests(unittest.IsolatedAsyncioTestCase):
                     ("2", 54, "2026-11-09T10:00:00+05:30", "PlayerTwo"),
                     ("1", 115, "2026-11-09T12:00:00+05:30", "PlayerOne"),
                 ]:
-                    entry = like_history.record_likes(uid, likes, datetime.fromisoformat(date), player_name=name)
+                    entry = like_history.record_likes(
+                        uid, likes, datetime.fromisoformat(date), player_name=name
+                    )
                 # The last update for UID 1 increased from 107 to 115 (+8 added)
                 self.assertEqual(entry["change_from_previous_observation"], 8)
                 self.assertEqual(entry["player_name"], "PlayerOne")
@@ -102,11 +107,12 @@ class LikeHistoryTests(unittest.IsolatedAsyncioTestCase):
             with patch.object(like_history, "HISTORY_PATH", history_path):
                 # 03:15 AM check closing out previous operational day Nov 09
                 like_history.record_likes(
-                    "999", 500,
+                    "999",
+                    500,
                     datetime.fromisoformat("2026-11-10T03:15:00+05:30"),
                     player_name="TestHero",
                     telegram_username="@testhero",
-                    telegram_name="Hero Account"
+                    telegram_name="Hero Account",
                 )
                 data = like_history.load_history()
                 self.assertIn("2026-11-09", data["uids"]["999"]["daily"])
@@ -116,11 +122,12 @@ class LikeHistoryTests(unittest.IsolatedAsyncioTestCase):
 
                 # 05:15 AM check opening new operational day Nov 10
                 like_history.record_likes(
-                    "999", 555,
+                    "999",
+                    555,
                     datetime.fromisoformat("2026-11-10T05:15:00+05:30"),
                     player_name="TestHero",
                     telegram_username="@testhero",
-                    telegram_name="Hero Account"
+                    telegram_name="Hero Account",
                 )
                 data = like_history.load_history()
                 self.assertIn("2026-11-10", data["uids"]["999"]["daily"])
@@ -168,9 +175,7 @@ class LikeHistoryTests(unittest.IsolatedAsyncioTestCase):
                 validate_history(stored)
 
                 # Readers still get the derived fields after loading.
-                day = like_history.daily_uid_summary(
-                    like_history.load_history(), "2026-11-09"
-                )
+                day = like_history.daily_uid_summary(like_history.load_history(), "2026-11-09")
                 self.assertEqual(day["7"]["previous_recorded_day"], "2026-11-08")
                 self.assertEqual(day["7"]["increase_from_previous_recorded_day"], 60)
                 self.assertEqual(day["7"]["player_name"], "Slim")

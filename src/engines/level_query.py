@@ -2,7 +2,13 @@
 
 import asyncio
 
-from src.config import API_HASH, API_ID, load_json_config, load_telethon_session, resolve_session_path
+from src.config import (
+    API_HASH,
+    API_ID,
+    load_json_config,
+    load_telethon_session,
+    resolve_session_path,
+)
 from src.core.like_history import extract_likes, extract_uid
 from src.utils.schedule_guard import check_cron_window, check_public_workflows
 
@@ -19,8 +25,9 @@ def info_bot_group_id() -> int:
     return int(active_groups[0])
 
 
-async def wait_for_level_reply(client, group_id: int, sent_id: int,
-                               uid: str, timeout_seconds: int = 120):
+async def wait_for_level_reply(
+    client, group_id: int, sent_id: int, uid: str, timeout_seconds: int = 120
+):
     """Poll until a matching bot reply is complete, including edited placeholders."""
     deadline = asyncio.get_running_loop().time() + timeout_seconds
     while asyncio.get_running_loop().time() < deadline:

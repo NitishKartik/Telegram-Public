@@ -15,12 +15,10 @@ from pathlib import Path
 
 from src.core.like_history import (
     HISTORY_PATH,
-    IST,
     get_operational_date,
     rebuild_daily_changes,
     serialize_history,
 )
-
 
 ARTIFACT_NAME = "like-history"
 MAX_HISTORY_BYTES = 10 * 1024 * 1024
@@ -65,7 +63,9 @@ def merge_history(restored: dict, seed: dict | None) -> dict:
             changed = False
             for day, sample in seed_entry["daily"].items():
                 existing = entry["daily"].get(day)
-                if not existing or _timestamp(sample["observed_at"]) > _timestamp(existing["observed_at"]):
+                if not existing or _timestamp(sample["observed_at"]) > _timestamp(
+                    existing["observed_at"]
+                ):
                     entry["daily"][day] = copy.deepcopy(sample)
                     changed = True
             if changed:
@@ -166,7 +166,12 @@ class GitHubHistoryArtifacts:
                 raise
             location = error.headers.get("Location", "")
             parsed = urllib.parse.urlsplit(location)
-            if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            if (
+                parsed.scheme != "https"
+                or not parsed.hostname
+                or parsed.username
+                or parsed.password
+            ):
                 raise ValueError("GitHub returned an invalid artifact download URL") from error
             with urllib.request.urlopen(location, timeout=30) as response:
                 archive = response.read(MAX_HISTORY_BYTES * 2 + 1)
@@ -194,7 +199,9 @@ def restore_history(client: GitHubHistoryArtifacts, path: Path = HISTORY_PATH) -
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Restore likes history from GitHub Actions artifacts")
+    parser = argparse.ArgumentParser(
+        description="Restore likes history from GitHub Actions artifacts"
+    )
     parser.add_argument("action", choices=["restore"])
     args = parser.parse_args()
     client = GitHubHistoryArtifacts(

@@ -1,33 +1,34 @@
 import asyncio
+import contextlib
 import random
 import re
 from pathlib import Path
-from typing import List, Dict, Any, Tuple
-from telethon import TelegramClient, events
-from telethon.tl.types import Channel, Chat, User
-from telethon.errors import FloodWaitError, UserBannedInChannelError, ChatWriteForbiddenError
+from typing import Any
 
 from src.config import load_telethon_session
-from src.engines.captcha import process_captcha
-from src.core.stats import print_progress_bar, BotStats
 from src.core.like_history import extract_player_name, record_likes
+from src.core.stats import BotStats, print_progress_bar
+from src.engines.captcha import process_captcha
 from src.engines.level_query import wait_for_level_reply
 from src.utils.terminal_ui import (
     log_account_connect,
-    log_send_success,
-    log_send_error,
     log_flood_wait,
     log_human_break,
     log_like_result,
+    log_send_error,
+    log_send_success,
 )
+from telethon import TelegramClient, events
+from telethon.errors import ChatWriteForbiddenError, FloodWaitError, UserBannedInChannelError
+from telethon.tl.types import Channel, Chat, User
+
 
 async def ghost_delete(client: TelegramClient, chat_id: Any, msg_id: int, delay: int = 120):
     """Deletes sent messages after a specified delay to keep chat clean."""
     await asyncio.sleep(delay)
-    try:
+    with contextlib.suppress(Exception):
         await client.delete_messages(chat_id, msg_id)
-    except Exception:
-        pass
+
 
 async def resolve_entity_title(client: TelegramClient, chat_target: Any) -> str:
     """Fetches human-readable channel or group title, falls back to ID/username."""
@@ -43,13 +44,14 @@ async def resolve_entity_title(client: TelegramClient, chat_target: Any) -> str:
         pass
     return str(chat_target)
 
+
 async def send_from_account(
     account_name: str,
     session_path: Path,
-    msg_list: List[str],
-    target_groups: List[Dict[str, Any]],
+    msg_list: list[str],
+    target_groups: list[dict[str, Any]],
     repeat_count: int,
-    hz_config: Dict[str, Any],
+    hz_config: dict[str, Any],
     stats_tracker: BotStats,
     api_id: int,
     api_hash: str,
@@ -64,8 +66,7 @@ async def send_from_account(
         await asyncio.sleep(initial_delay)
 
     extracted_ff_uids = [
-        re.search(r'\d+', str(msg)).group(0) 
-        for msg in msg_list if re.search(r'\d+', str(msg))
+        re.search(r"\d+", str(msg)).group(0) for msg in msg_list if re.search(r"\d+", str(msg))
     ]
 
     client = None
@@ -74,8 +75,8 @@ async def send_from_account(
     chat_min_ids = {}
     ghost_tasks = []
     captcha_enabled_real_ids = set()
-    chat_titles: Dict[int, str] = {}
-    chat_captcha_types: Dict[int, str] = {}
+    chat_titles: dict[int, str] = {}
+    chat_captcha_types: dict[int, str] = {}
     tracked_count = 0
 
     try:
@@ -103,11 +104,17 @@ async def send_from_account(
                     try:
                         g_name = chat_titles.get(real_chat_id, str(real_chat_id))
                         c_type = chat_captcha_types.get(real_chat_id, "all")
-                        async for msg_obj in client.iter_messages(real_chat_id, limit=3, min_id=min_id):
+                        async for msg_obj in client.iter_messages(
+                            real_chat_id, limit=3, min_id=min_id
+                        ):
                             solved = await process_captcha(
-                                msg_obj, extracted_ff_uids, solved_captchas,
-                                account_name, group_name=g_name, source="Poller",
-                                captcha_type=c_type
+                                msg_obj,
+                                extracted_ff_uids,
+                                solved_captchas,
+                                account_name,
+                                group_name=g_name,
+                                source="Poller",
+                                captcha_type=c_type,
                             )
                             if solved:
                                 account_solved_event.set()
@@ -123,21 +130,30 @@ async def send_from_account(
                 g_name = chat_titles.get(event.chat_id, str(event.chat_id))
                 c_type = chat_captcha_types.get(event.chat_id, "all")
                 solved = await process_captcha(
-                    event, extracted_ff_uids, solved_captchas,
-                    account_name, group_name=g_name, source="Instant",
-                    captcha_type=c_type
+                    event,
+                    extracted_ff_uids,
+                    solved_captchas,
+                    account_name,
+                    group_name=g_name,
+                    source="Instant",
+                    captcha_type=c_type,
                 )
                 if solved:
                     account_solved_event.set()
             except Exception as e:
                 err_str = str(e)
-                if "Message ID is invalid" not in err_str and "GetBotCallbackAnswerRequest" not in err_str:
+                if (
+                    "Message ID is invalid" not in err_str
+                    and "GetBotCallbackAnswerRequest" not in err_str
+                ):
                     pass
 
         await client.connect()
 
         if not await client.is_user_authorized():
-            log_send_error(account_name, "Session", f"Authorization failed: '{session_path.name}' is expired")
+            log_send_error(
+                account_name, "Session", f"Authorization failed: '{session_path.name}' is expired"
+            )
             return
 
         # Pre-resolve titles of target groups for clean visual logging
@@ -150,7 +166,11 @@ async def send_from_account(
         me = await client.get_me()
         user_info = me.first_name if me else ""
         tg_username = f"@{me.username}" if (me and getattr(me, "username", None)) else None
-        tg_name = f"{getattr(me, 'first_name', '') or ''} {getattr(me, 'last_name', '') or ''}".strip() if me else None
+        tg_name = (
+            f"{getattr(me, 'first_name', '') or ''} {getattr(me, 'last_name', '') or ''}".strip()
+            if me
+            else None
+        )
         if not tg_name and account_name:
             tg_name = account_name
         log_account_connect(account_name, user_info)
@@ -171,7 +191,7 @@ async def send_from_account(
                         try:
                             if hz_config.get("show_typing_status", True):
                                 try:
-                                    async with client.action(raw_id, 'typing'):
+                                    async with client.action(raw_id, "typing"):
                                         await asyncio.sleep(random.uniform(1.0, 2.5))
                                 except Exception:
                                     pass
@@ -208,8 +228,12 @@ async def send_from_account(
                                             telegram_name=tg_name,
                                         )
                                         tracked_count += 1
-                                        daily_change = entry.get("change_from_previous_recorded_day")
-                                        added_since_prev = entry.get("change_from_previous_observation")
+                                        daily_change = entry.get(
+                                            "change_from_previous_recorded_day"
+                                        )
+                                        added_since_prev = entry.get(
+                                            "change_from_previous_observation"
+                                        )
                                         log_like_result(
                                             account_name,
                                             uid,
@@ -225,7 +249,9 @@ async def send_from_account(
                                         )
 
                             if is_ghost:
-                                t = asyncio.create_task(ghost_delete(client, real_chat_id, sent_msg.id, delay=120))
+                                t = asyncio.create_task(
+                                    ghost_delete(client, real_chat_id, sent_msg.id, delay=120)
+                                )
                                 ghost_tasks.append(t)
 
                         except FloodWaitError as flood:
@@ -234,7 +260,9 @@ async def send_from_account(
                             await asyncio.sleep(flood.seconds)
                         except (UserBannedInChannelError, ChatWriteForbiddenError) as perm_err:
                             stats_tracker.add_failure(account_name)
-                            log_send_error(account_name, group_label, f"Permission Denied: {perm_err}")
+                            log_send_error(
+                                account_name, group_label, f"Permission Denied: {perm_err}"
+                            )
                         except Exception as group_err:
                             stats_tracker.add_failure(account_name)
                             log_send_error(account_name, group_label, str(group_err)[:50])
@@ -247,22 +275,24 @@ async def send_from_account(
                         if long_break_trigger > 0 and current_iteration % long_break_trigger == 0:
                             break_time = random.uniform(
                                 hz_config.get("long_break_duration_sec_min", 90),
-                                hz_config.get("long_break_duration_sec_max", 120)
+                                hz_config.get("long_break_duration_sec_max", 120),
                             )
                             log_human_break(account_name, break_time)
                             await active_sleep(break_time)
                         else:
-                            is_end_of_round = (current_iteration % (len(target_groups) * len(msg_list)) == 0)
+                            is_end_of_round = (
+                                current_iteration % (len(target_groups) * len(msg_list)) == 0
+                            )
                             if is_end_of_round and i < repeat_count - 1:
                                 round_gap = random.uniform(
                                     hz_config.get("wait_between_rounds_sec_min", 15),
-                                    hz_config.get("wait_between_rounds_sec_max", 30)
+                                    hz_config.get("wait_between_rounds_sec_max", 30),
                                 )
                                 await active_sleep(round_gap)
                             elif current_iteration < total_iterations:
                                 msg_delay = random.uniform(
                                     hz_config.get("wait_between_messages_sec_min", 5),
-                                    hz_config.get("wait_between_messages_sec_max", 10)
+                                    hz_config.get("wait_between_messages_sec_max", 10),
                                 )
                                 await active_sleep(msg_delay)
 
@@ -270,7 +300,7 @@ async def send_from_account(
                 captcha_wait = float(hz_config.get("captcha_wait_seconds", 15))
                 await active_sleep(captcha_wait, stop_on_solve=True)
 
-                # Final Sweep: If not solved, perform a sweep over recent messages to catch delayed bot challenges
+                # Final Sweep: If not solved, sweep recent messages to catch delayed bot challenges
                 if not account_solved_event.is_set():
                     for real_chat_id in list(captcha_enabled_real_ids):
                         try:
@@ -278,9 +308,13 @@ async def send_from_account(
                             c_type = chat_captcha_types.get(real_chat_id, "all")
                             async for msg_obj in client.iter_messages(real_chat_id, limit=10):
                                 solved = await process_captcha(
-                                    msg_obj, extracted_ff_uids, solved_captchas,
-                                    account_name, group_name=g_name, source="Sweep",
-                                    captcha_type=c_type
+                                    msg_obj,
+                                    extracted_ff_uids,
+                                    solved_captchas,
+                                    account_name,
+                                    group_name=g_name,
+                                    source="Sweep",
+                                    captcha_type=c_type,
                                 )
                                 if solved:
                                     account_solved_event.set()

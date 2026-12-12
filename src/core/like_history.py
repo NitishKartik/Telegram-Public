@@ -1,12 +1,12 @@
 """Parse /level bot replies and maintain per-UID daily likes history."""
 
+import contextlib
 import copy
 import json
 import os
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORY_PATH = ROOT / "data" / "like_history.json"
@@ -22,12 +22,16 @@ def get_operational_date(dt: datetime | None = None) -> str:
     now = (dt or datetime.now(IST)).astimezone(IST)
     return (now - timedelta(hours=OPERATIONAL_DAY_START_HOUR)).date().isoformat()
 
+
 UID_PATTERN = re.compile(r"(?im)\bUID\s*:\s*(\d+)\b")
 LIKES_PATTERN = re.compile(
-    r"(?im)^\s*(?:[^\w\n]*\s*)?(?:total\s+|current\s+)?likes?\s*(?:count)?\s*[:=\-]\s*([\d][\d,]*)\b"
+    r"(?im)^\s*(?:[^\w\n]*\s*)?(?:total\s+|current\s+)?"
+    r"likes?\s*(?:count)?\s*[:=\-]\s*([\d][\d,]*)\b"
 )
 PLAYER_NAME_PATTERN = re.compile(
-    r"(?im)^\s*(?:[^\w\n]*\s*)?(?:Username|Player Name|Player|Name|IGN|Nick(?:name)?)\s*[:=\-]\s*(.+?)\s*$"
+    r"(?im)^\s*(?:[^\w\n]*\s*)?"
+    r"(?:Username|Player Name|Player|Name|IGN|Nick(?:name)?)"
+    r"\s*[:=\-]\s*(.+?)\s*$"
 )
 
 
@@ -76,16 +80,12 @@ def normalize_history(data: dict) -> None:
             for field in IDENTITY_FIELDS:
                 if sample.get(field) and not entry.get(field):
                     entry[field] = sample[field]
-            daily[day] = {
-                field: sample[field] for field in SAMPLE_FIELDS if field in sample
-            }
+            daily[day] = {field: sample[field] for field in SAMPLE_FIELDS if field in sample}
         entry.pop("previous_recorded_day", None)
         entry.pop("change_from_previous_recorded_day", None)
         if isinstance(entry.get("latest"), dict):
             entry["latest"] = {
-                field: entry["latest"][field]
-                for field in SAMPLE_FIELDS
-                if field in entry["latest"]
+                field: entry["latest"][field] for field in SAMPLE_FIELDS if field in entry["latest"]
             }
 
 
@@ -108,8 +108,7 @@ def rebuild_daily_changes(data: dict) -> None:
                 sample["telegram_username"] = telegram_username
             sample["previous_recorded_day"] = previous_day
             sample["increase_from_previous_recorded_day"] = (
-                sample["likes"] - daily[previous_day]["likes"]
-                if previous_day else None
+                sample["likes"] - daily[previous_day]["likes"] if previous_day else None
             )
             previous_day = day
         if daily:
@@ -123,9 +122,9 @@ def rebuild_daily_changes(data: dict) -> None:
                 entry["player_name"] = player_name or latest.get("player_name")
                 entry["latest"]["player_name"] = entry["player_name"]
             entry["previous_recorded_day"] = latest["previous_recorded_day"]
-            entry["change_from_previous_recorded_day"] = (
-                latest["increase_from_previous_recorded_day"]
-            )
+            entry["change_from_previous_recorded_day"] = latest[
+                "increase_from_previous_recorded_day"
+            ]
 
 
 def daily_uid_summary(data: dict, day: str) -> dict:
@@ -139,7 +138,9 @@ def daily_uid_summary(data: dict, day: str) -> dict:
                 sample["telegram_username"] = entry["telegram_username"]
             if "telegram_name" not in sample and entry.get("telegram_name"):
                 sample["telegram_name"] = entry["telegram_name"]
-            sample["change_from_previous_observation"] = entry.get("change_from_previous_observation")
+            sample["change_from_previous_observation"] = entry.get(
+                "change_from_previous_observation"
+            )
             summary[uid] = sample
     return summary
 
@@ -187,21 +188,26 @@ def _prune_and_archive(data: dict) -> None:
         existing_archived_days = set()
         if archive_file.exists():
             for line in archive_file.read_text(encoding="utf-8").splitlines():
-                try:
+                with contextlib.suppress(Exception):
                     existing_archived_days.add(json.loads(line)["day"])
-                except Exception:
-                    pass
 
         with archive_file.open("a", encoding="utf-8") as af:
             for d in old_days:
                 if d in keep_days or d in existing_archived_days:
                     continue
                 sample = daily[d]
-                af.write(json.dumps({
-                    "day": d,
-                    "likes": sample["likes"],
-                    "observed_at": sample["observed_at"],
-                }, separators=(",", ":"), ensure_ascii=False) + "\n")
+                af.write(
+                    json.dumps(
+                        {
+                            "day": d,
+                            "likes": sample["likes"],
+                            "observed_at": sample["observed_at"],
+                        },
+                        separators=(",", ":"),
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
 
         # Remove archived days from hot
         entry["daily"] = {d: daily[d] for d in days if d in keep_days}
@@ -244,7 +250,11 @@ def record_likes(
             identity_changed = True
 
     existing = daily.get(day)
-    if existing and datetime.fromisoformat(existing["observed_at"]) >= now and existing.get("likes") == likes:
+    if (
+        existing
+        and datetime.fromisoformat(existing["observed_at"]) >= now
+        and existing.get("likes") == likes
+    ):
         if identity_changed:
             save_history(data)
         return entry

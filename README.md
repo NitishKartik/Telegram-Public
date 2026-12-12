@@ -45,11 +45,32 @@ Telegram-Public/
 │       ├── session_unpack.py     <- Decodes session bundles from GitHub Secrets
 │       └── terminal_ui.py        <- Terminal cards & progress UI
 ├── tests/                        <- 13 automated test suites
+├── docs/                         <- Maintained project documentation
 ├── .env.example                  <- Credentials template
 ├── .gitignore                    <- Security barrier
 ├── COMMANDS.md                   <- Complete CLI command cheat sheet & manual
 ├── requirements.txt              <- Dependencies
 └── main.py                       <- CLI entry point
+```
+
+## Validate Configuration Before Running
+
+Check the fleet configuration without connecting to Telegram:
+
+```bash
+python -m src.utils.config_validation
+# or
+make validate-config
+```
+
+The checker reports invalid job/account/group/report fields and pacing ranges.
+It does not change the config, check that sessions exist, or guarantee a
+Telegram job will succeed. Schedule snapshot checks are separate:
+
+```bash
+python -m src.utils.schedule_validation
+# or
+make validate-schedule
 ```
 
 ---

@@ -59,14 +59,22 @@ def build_report(history: dict, day: str, target_uids: list[str] | None = None) 
         else:
             status = "gap"
         rows[uid] = {
-            "player_name": entry.get("player_name") or (current.get("player_name") if current else None) or "—",
-            "telegram_username": entry.get("telegram_username") or (current.get("telegram_username") if current else None) or "—",
-            "telegram_name": entry.get("telegram_name") or (current.get("telegram_name") if current else None) or None,
+            "player_name": entry.get("player_name")
+            or (current.get("player_name") if current else None)
+            or "—",
+            "telegram_username": entry.get("telegram_username")
+            or (current.get("telegram_username") if current else None)
+            or "—",
+            "telegram_name": entry.get("telegram_name")
+            or (current.get("telegram_name") if current else None)
+            or None,
             "likes": current["likes"] if current else None,
             "observed_at": current.get("observed_at") if current else None,
             "previous_recorded_day": prior_day,
             "previous_likes": prior["likes"] if prior else None,
-            "last_fetched_likes": entry.get("previous_likes") if entry.get("previous_likes") is not None else (prior["likes"] if prior else None),
+            "last_fetched_likes": entry.get("previous_likes")
+            if entry.get("previous_likes") is not None
+            else (prior["likes"] if prior else None),
             "increase_since_previous_record": increase,
             "comparison_days": interval,
             "daily_increase": increase if current and interval == 1 else None,
@@ -81,12 +89,16 @@ def build_report(history: dict, day: str, target_uids: list[str] | None = None) 
 
 
 def render_markdown(report: dict) -> str:
+    header = (
+        "| UID | Player Name | Likes on report date | "
+        "Previous date | Previous likes | Change | Result |"
+    )
     lines = [
         f"# Likes report — {report['date']} (IST)",
         "",
         "Each row compares one UID with its own previous recorded value.",
         "",
-        "| UID | Player Name | Likes on report date | Previous date | Previous likes | Change | Result |",
+        header,
         "| --- | --- | ---: | --- | ---: | --- | --- |",
     ]
     for uid, row in report["uids"].items():
@@ -105,15 +117,20 @@ def render_markdown(report: dict) -> str:
             result = "First recorded day"
         else:
             result = "Change from previous day"
-        lines.append(f"| {uid} | {player} | {likes} | {previous_day} | {previous_likes} | {change} | {result} |")
+        lines.append(
+            f"| {uid} | {player} | {likes} | "
+            f"{previous_day} | {previous_likes} | {change} | {result} |"
+        )
     if not report["uids"]:
         lines.extend(["", "No UIDs are present in the saved history."])
-    lines.extend([
-        "",
-        "Changes are measured between saved observations. Missing dates are shown explicitly; "
-        "a change across several days is not a single-day increase.",
-        "",
-    ])
+    lines.extend(
+        [
+            "",
+            "Changes are measured between saved observations. Missing dates are shown explicitly; "
+            "a change across several days is not a single-day increase.",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
@@ -138,6 +155,7 @@ def generate_report(settings: dict, day: str | None = None) -> dict:
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
             summary.write(markdown + "\n")
     from src.utils.terminal_ui import log_like_report_table
+
     log_like_report_table(report, json_path=json_path, markdown_path=markdown_path)
     return report
 
@@ -169,16 +187,17 @@ def render_telegram_card(report: dict, uid: str, row: dict) -> str:
     safe_name = html.escape(name)
     likes = row.get("likes")
     likes_str = f"{likes:,}" if likes is not None else "—"
-    prev_likes = row.get("last_fetched_likes") if row.get("last_fetched_likes") is not None else row.get("previous_likes")
+    prev_likes = (
+        row.get("last_fetched_likes")
+        if row.get("last_fetched_likes") is not None
+        else row.get("previous_likes")
+    )
     prev_likes_str = f"{prev_likes:,}" if prev_likes is not None else "—"
 
     delta = row.get("daily_increase")
     if delta is None:
         delta = row.get("increase_since_previous_record")
-    if delta is not None:
-        delta_str = f"+{delta:,}" if delta > 0 else f"{delta:,}"
-    else:
-        delta_str = "—"
+    delta_str = (f"+{delta:,}" if delta > 0 else f"{delta:,}") if delta is not None else "—"
 
     username = (row.get("telegram_username") or "").lstrip("@").strip()
     tg_name = (row.get("telegram_name") or "").strip()
@@ -227,14 +246,15 @@ def render_telegram_message(report: dict) -> str:
 
 async def send_report_telegram(report: dict, settings: dict, force: bool = False) -> list[int]:
     """Send formatted like report cards into configured Telegram groups, one message per user."""
+    from src.config import API_HASH, API_ID, load_telethon_session, resolve_session_path
     from telethon import TelegramClient
-    from src.config import API_ID, API_HASH, load_telethon_session, resolve_session_path
 
     if not API_ID or not API_HASH:
         raise RuntimeError("Telegram API credentials missing")
 
     if os.environ.get("GITHUB_ACTIONS") != "true" and not force:
         from src.utils.schedule_guard import check_cron_window, check_public_workflows
+
         check_cron_window()
         check_public_workflows()
 
@@ -265,7 +285,10 @@ async def send_report_telegram(report: dict, settings: dict, force: bool = False
                     parse_mode="html",
                     link_preview=False,
                 )
-                print(f"📬 [Like Report] Dispatched report card to group {gid} (Message ID: {sent.id})")
+                print(
+                    f"📬 [Like Report] Dispatched report card to group {gid} "
+                    f"(Message ID: {sent.id})"
+                )
                 sent_ids.append(sent.id)
                 if len(messages) > 1:
                     await asyncio.sleep(1.0)
@@ -278,8 +301,10 @@ async def send_report_telegram(report: dict, settings: dict, force: bool = False
                 raise ValueError("final_level_uid must contain digits only")
             target = int(target_group_ids[0])
             sent = await client.send_message(target, f"/level {final_uid}")
-            print(f"📨 [Like Report] Final /level {final_uid} sent to group {target} (Message ID: {sent.id})")
+            print(
+                f"📨 [Like Report] Final /level {final_uid} sent to group {target} "
+                f"(Message ID: {sent.id})"
+            )
             sent_ids.append(sent.id)
 
     return sent_ids
-

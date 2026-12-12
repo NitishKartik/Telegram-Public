@@ -19,7 +19,7 @@ class HistoryArtifactsTests(unittest.TestCase):
                         "2026-11-09": {"likes": 100, "observed_at": "2026-11-09T05:35:00+05:30"}
                     }
                 }
-            }
+            },
         }
         self.assertEqual(history_artifacts.validate_history(valid), valid)
 
@@ -33,7 +33,7 @@ class HistoryArtifactsTests(unittest.TestCase):
                         "2026-11-09": {"likes": 105, "observed_at": "2026-11-10T03:15:00+05:30"}
                     }
                 }
-            }
+            },
         }
         self.assertEqual(history_artifacts.validate_history(valid), valid)
 
@@ -53,10 +53,10 @@ class HistoryArtifactsTests(unittest.TestCase):
                 "123": {
                     "daily": {
                         "2026-11-08": {"likes": 100, "observed_at": "2026-11-08T05:35:00+05:30"},
-                        "2026-11-09": {"likes": 110, "observed_at": "2026-11-09T05:35:00+05:30"}
+                        "2026-11-09": {"likes": 110, "observed_at": "2026-11-09T05:35:00+05:30"},
                     }
                 }
-            }
+            },
         }
         seed = {
             "timezone": "Asia/Kolkata",
@@ -66,7 +66,7 @@ class HistoryArtifactsTests(unittest.TestCase):
                         "2026-11-09": {"likes": 50, "observed_at": "2026-11-09T05:35:00+05:30"}
                     }
                 }
-            }
+            },
         }
         merged = history_artifacts.merge_history(restored, seed)
         self.assertIn("123", merged["uids"])
@@ -83,7 +83,7 @@ class HistoryArtifactsTests(unittest.TestCase):
                         "2026-11-09": {"likes": 100, "observed_at": "2026-11-09T05:35:00+05:30"}
                     }
                 }
-            }
+            },
         }
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w") as z:
@@ -104,7 +104,7 @@ class HistoryArtifactsTests(unittest.TestCase):
                             "2026-11-09": {"likes": 100, "observed_at": "2026-11-09T05:35:00+05:30"}
                         }
                     }
-                }
+                },
             }
             tmp_path.write_text(json.dumps(seed), encoding="utf-8")
 

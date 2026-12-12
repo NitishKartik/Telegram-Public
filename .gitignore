@@ -70,13 +70,15 @@ htmlcov/
 *.sublime-workspace
 *.sublime-project
 
-# Internal documentation & plans
+# Local-only plans and instructions
 SETUP.md
 project_progress.md
 IMPLEMENTATION_PLAN.md
 AGENTS.md
 GEMINI.md
-docs/
+
+# Generated packaging metadata
+src/*.egg-info/
 
 # OS files
 .DS_Store

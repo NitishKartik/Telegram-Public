@@ -1,0 +1,104 @@
+{
+  "_meta": "SINGLE SOURCE OF TRUTH FOR CRON SCHEDULES",
+  "_note": "This file is the canonical schedule. cron-job.org jobs MUST match this exactly.",
+  "_sync": "After editing, update cron-job.org jobs manually or via API.",
+  "timezone": "Asia/Kolkata",
+  "jobs": [
+    {
+      "id": "4amOnly",
+      "title": "4 AM Only",
+      "cron": "0 4 * * *",
+      "config_job": "4amOnly",
+      "description": "Early morning single run for 4amOnly group",
+      "enabled": true
+    },
+    {
+      "id": "4amBot",
+      "title": "4 AM Bot",
+      "cron": "4 4 * * *",
+      "config_job": "4am",
+      "description": "4:04 AM captcha group run",
+      "enabled": true
+    },
+    {
+      "id": "10LimitBot",
+      "title": "10 Limit Bot",
+      "cron": "15 4 * * *",
+      "config_job": "10Limit",
+      "description": "Limited like campaign at 4:15 AM",
+      "enabled": true
+    },
+    {
+      "id": "multipleLikesBot",
+      "title": "Multiple Likes Bot",
+      "cron": "15 4 * * *",
+      "config_job": "MultipleLikes",
+      "description": "Yogesh multi-UID likes at 4:15 AM",
+      "enabled": true
+    },
+    {
+      "id": "dailyBonusBot",
+      "title": "Daily Bonus Bot",
+      "cron": "33 5 * * *",
+      "config_job": "dailyBonus",
+      "description": "Daily bonus claims at 5:33 AM",
+      "enabled": true
+    },
+    {
+      "id": "infoBotYogesh",
+      "title": "Info Bot - Yogesh",
+      "cron": "0 5 * * *",
+      "config_job": "info_bot_yogesh",
+      "description": "Yogesh's 15 UID level queries at 5:00 AM",
+      "enabled": true
+    },
+    {
+      "id": "infoBot",
+      "title": "Info Bot",
+      "cron": "15 3,5,8,12,19 * * *",
+      "config_job": "info_bot",
+      "description": "5x daily /level queries (3:15, 5:15, 8:15, 12:15, 19:15)",
+      "enabled": true
+    },
+    {
+      "id": "likesReportBot",
+      "title": "Likes Report Bot",
+      "cron": "25 3,5,8,12,19 * * *",
+      "config_job": "like_report_info",
+      "description": "5x daily report generation (3:25, 5:25, 8:25, 12:25, 19:25)",
+      "enabled": true
+    },
+    {
+      "id": "likesReportMultipleLikes",
+      "title": "Likes Report Bot - Multiple Likes",
+      "cron": "10 5 * * *",
+      "config_job": "like_report_multipleLikes",
+      "description": "MultipleLikes report at 5:10 AM",
+      "enabled": true
+    },
+    {
+      "id": "8amBotMultipleGroups",
+      "title": "8 AM Bot - Multiple Groups - Many Times",
+      "cron": "55 4,7,10,16 * * *",
+      "config_job": "8am",
+      "description": "4x daily main group likes (4:55, 7:55, 10:55, 16:55)",
+      "enabled": true
+    },
+    {
+      "id": "8amLikeBot",
+      "title": "8 AM Like Bot - Multiple Groups - Many Times",
+      "cron": "12 6,9,16 * * *",
+      "config_job": "8amLike",
+      "description": "3x daily like group (6:12, 9:12, 16:12)",
+      "enabled": true
+    },
+    {
+      "id": "8amPrivateGroupBot",
+      "title": "8 AM Private Group Bot - Multiple Groups - Many Times",
+      "cron": "0 8,12,18 * * *",
+      "config_job": "privateGroup",
+      "description": "3x daily private group (8:00, 12:00, 18:00)",
+      "enabled": true
+    }
+  ]
+}
