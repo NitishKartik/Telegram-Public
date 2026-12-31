@@ -26,6 +26,10 @@ on:
           - testCaptcha_no_ind
           - testCaptcha_ind
 
+concurrency:
+  group: telegram-fleet-runner-${{ (github.event.inputs.config_target == 'like_report' || github.event.inputs.config_target == 'like_report_info' || github.event.inputs.config_target == 'like_report_yogesh' || github.event.inputs.config_target == 'like_report_multipleLikes') && 'readonly-report' || 'sessions' }}
+  cancel-in-progress: false
+
 jobs:
   run-fleet:
     runs-on: ubuntu-latest
